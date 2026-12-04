@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Auto-Social MCP Bridge",
+  "version": "1.7.0",
+  "description": "เชื่อมต่อ Chrome กับ MCP Agent เพื่อช่วยโพสต์ Social Media อัตโนมัติ (X, Facebook, TikTok, YouTube)",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "storage",
+    "alarms",
+    "debugger",
+    "cookies"
+  ],
+  "host_permissions": [
+    "*://*.x.com/*",
+    "*://*.twitter.com/*",
+    "*://*.facebook.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.youtube.com/*",
+    "*://*.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "เปิด Auto-Social MCP Panel"
+  }
+}

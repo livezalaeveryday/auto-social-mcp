@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 14px; background: #0f172a; color: #f8fafc; margin: 0; }
+    h2 { font-size: 16px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    .badge { font-size: 12px; padding: 3px 8px; border-radius: 99px; font-weight: 600; }
+    .online { background: #16a34a; color: #fff; }
+    .offline { background: #dc2626; color: #fff; }
+    .card { background: #1e293b; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+    input, textarea, select { width: 100%; box-sizing: border-box; background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 6px; padding: 8px; margin-bottom: 10px; font-family: inherit; font-size: 13px; }
+    button { width: 100%; padding: 9px; border: none; border-radius: 6px; background: #3b82f6; color: #fff; font-weight: 600; cursor: pointer; }
+    button:hover { background: #2563eb; }
+    .btn-sec { background: #334155; margin-top: 6px; font-size: 12px; padding: 6px; }
+    .hint { font-size: 11px; color: #fbbf24; margin: -6px 0 10px; display: none; }
+    #titleGroup { display: none; }
+    #logs { font-family: monospace; font-size: 11px; max-height: 220px; overflow-y: auto; background: #020617; padding: 8px; border-radius: 6px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h2>
+    Auto-Social MCP
+    <span id="statusBadge" class="badge offline">Offline</span>
+  </h2>
+
+  <div class="card">
+    <label>แพลตฟอร์มเป้าหมาย (Platform)</label>
+    <select id="platformSelect">
+      <option value="x" selected>X (Twitter)</option>
+      <option value="facebook">Facebook</option>
+      <option value="tiktok">TikTok Studio</option>
+      <option value="youtube">YouTube Studio</option>
+    </select>
+    <div id="videoHint" class="hint">💡 แพลตฟอร์มนี้จะเปิดหน้าอัปโหลดและรอคุณลากไฟล์วิดีโอวางลงไปก่อนกรอกข้อความ</div>
+
+    <label>โหมดการทำงาน (Execution Mode)</label>
+    <select id="modeSelect">
+      <option value="semi_auto" selected>Semi-Auto (กรอกรอตรวจก่อนโพสต์)</option>
+      <option value="full_auto">Full Auto (กดโพสต์อัตโนมัติ)</option>
+    </select>
+
+    <div id="titleGroup">
+      <label>ชื่อคลิป (YouTube Title)</label>
+      <input type="text" id="postTitle" placeholder="ระบุชื่อคลิป YouTube..." />
+    </div>
+
+    <label>ข้อความ / แคปชัน (Single Post)</label>
+    <textarea id="postContent" rows="4" placeholder="พิมพ์ข้อความหรือแคปชันทดสอบที่นี่..."></textarea>
+    <button id="testPostBtn">ส่งข้อมูลเข้าหน้าเว็บ</button>
+    <button id="reconnectBtn" class="btn-sec">เชื่อมต่อ MCP Server ใหม่</button>
+  </div>
+
+
+
+  <div class="card">
+    <label>บันทึกการทำงาน (Live Logs)</label>
+    <div id="logs">รอการเชื่อมต่อ...</div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
