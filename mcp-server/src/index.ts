@@ -11,7 +11,7 @@ import http from "node:http";
 import path from "node:path";
 import { randomUUID, randomBytes, timingSafeEqual } from "node:crypto";
 
-const SERVER_VERSION = "1.7.0";
+const SERVER_VERSION = "1.7.1";
 
 const MEDIA_EXT = new Set([".mp4", ".mov", ".webm", ".m4v", ".avi", ".mkv", ".jpg", ".jpeg", ".png", ".gif", ".webp"]);
 
